@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GaragePro - อู่ซ่อมรถ</title>
+<style>
+/* ====== Reset & Layout ====== */
+* {margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+body, html {height:100%;}
+body {color:#fff;position:relative;}
+
+/* ====== Background Video ====== */
+#bg-video {
+  position: fixed;
+  right: 0; bottom: 0;
+  min-width: 100%; min-height: 100%;
+  z-index: -1;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+/* ====== Header ====== */
+header {
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  text-align:center;
+}
+header h1 {font-size: 3em; color:#FFD700;}
+
+/* ====== Section Styles ====== */
+section {
+  background: rgba(0,0,0,0.5);
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 900px;
+}
+
+h2 {margin-bottom: 15px; color:#00FFFF;}
+
+/* ====== Buttons ====== */
+button {
+  padding:10px 20px;
+  border:none;
+  border-radius:5px;
+  background:#FFD700;
+  color:#000;
+  cursor:pointer;
+  margin-top:10px;
+}
+button:hover {background:#FFA500;}
+
+/* ====== Forms ====== */
+input, select, textarea {
+  padding:8px;
+  width:100%;
+  margin:5px 0 10px 0;
+  border-radius:5px;
+  border:none;
+}
+
+/* ====== Chat Box ====== */
+#chat-box {
+  background:#222;
+  padding:10px;
+  max-height:200px;
+  overflow-y:auto;
+  margin-top:10px;
+  border-radius:5px;
+}
+.chat-message {margin-bottom:5px;}
+.user {color:#0f0;}
+.mechanic {color:#0ff;}
+
+/* ====== Price Table ====== */
+table {
+  width:100%;
+  border-collapse: collapse;
+}
+table, th, td {border:1px solid #fff;}
+th, td {padding:10px;text-align:left;}
+th {background:#444;}
+</style>
+</head>
+<body>
+
+<!-- Background Video -->
+<video autoplay muted loop id="bg-video">
+  <source src="vido/istockphoto-1368442650-640_adpp_is.mp4" type="video/mp4">
+</video>
+
+<header>
+  <h1>GaragePro - อู่ซ่อมรถคุณภาพ</h1>
+</header>
+
+<!-- 1. หน้าหลัก -->
+<section id="home">
+  <h2>บริการของเรา</h2>
+  <ul>
+    <li>เช็กระยะ</li>
+    <li>ซ่อมเครื่องยนต์</li>
+    <li>เปลี่ยนยาง</li>
+    <li>ซ่อมแอร์รถยนต์</li>
+  </ul>
+  <p>โปรโมชั่นพิเศษ: ตรวจเช็กฟรี 1 ครั้ง สำหรับสมาชิกใหม่!</p>
+</section>
+
+<!-- 2. ระบบจองคิวออนไลน์ -->
+<section id="booking">
+  <h2>จองคิวออนไลน์</h2>
+  <form id="booking-form">
+    <label>เลือกวัน:</label>
+    <input type="date" required>
+    <label>เลือกเวลา:</label>
+    <input type="time" required>
+    <label>บริการที่ต้องการ:</label>
+    <select required>
+      <option>ซ่อมเบื้องต้น</option>
+      <option>ตรวจเช็ก</option>
+      <option>เปลี่ยนอะไหล่</option>
+    </select>
+    <button type="submit">จองคิว</button>
+  </form>
+  <p id="booking-result"></p>
+</section>
+
+<!-- 3. ระบบสมาชิก & โปรไฟล์ -->
+<section id="profile">
+  <h2>สมาชิก & โปรไฟล์</h2>
+  <form id="profile-form">
+    <input type="text" placeholder="ชื่อผู้ใช้" required>
+    <input type="password" placeholder="รหัสผ่าน" required>
+    <button type="submit">ล็อกอิน / สมัครสมาชิก</button>
+  </form>
+  <p id="profile-result"></p>
+</section>
+
+<!-- 4. ระบบติดตามสถานะการซ่อม -->
+<section id="tracking">
+  <h2>ติดตามสถานะการซ่อม</h2>
+  <input type="text" id="vehicle-id" placeholder="เลขทะเบียนรถ">
+  <button onclick="trackRepair()">ตรวจสอบ</button>
+  <p id="tracking-result"></p>
+</section>
+
+<!-- 5. ระบบค้นหาบริการ & ราคา -->
+<section id="services">
+  <h2>ราคาบริการ</h2>
+  <table>
+    <tr><th>บริการ</th><th>ราคา (บาท)</th></tr>
+    <tr><td>เช็กระยะ</td><td>500</td></tr>
+    <tr><td>ซ่อมเครื่องยนต์</td><td>3500</td></tr>
+    <tr><td>เปลี่ยนยาง</td><td>1000</td></tr>
+    <tr><td>ซ่อมแอร์รถยนต์</td><td>1200</td></tr>
+  </table>
+</section>
+
+<!-- 6. ระบบติดต่อช่าง / แชท -->
+<section id="chat">
+  <h2>แชทกับช่าง</h2>
+  <div id="chat-box"></div>
+  <input type="text" id="chat-input" placeholder="พิมพ์ข้อความ...">
+  <button onclick="sendMessage()">ส่ง</button>
+</section>
+
+<!-- 7. ระบบรีวิว -->
+<section id="review">
+  <h2>รีวิวลูกค้า</h2>
+  <textarea placeholder="เขียนรีวิวของคุณ"></textarea>
+  <button onclick="alert('ขอบคุณสำหรับรีวิว!')">ส่งรีวิว</button>
+</section>
+
+<!-- 8. การชำระเงิน (จำลอง) -->
+<section id="payment">
+  <h2>ชำระเงินออนไลน์</h2>
+  <button onclick="alert('ไปยังหน้าชำระเงินออนไลน์')">ชำระเงิน</button>
+</section>
+
+<script>
+// ====== Booking ======
+document.getElementById('booking-form').onsubmit = function(e){
+  e.preventDefault();
+  document.getElementById('booking-result').innerText = "จองคิวเรียบร้อยแล้ว!";
+};
+
+// ====== Profile ======
+document.getElementById('profile-form').onsubmit = function(e){
+  e.preventDefault();
+  document.getElementById('profile-result').innerText = "ล็อกอิน / สมัครสมาชิกสำเร็จ!";
+};
+
+// ====== Tracking ======
+function trackRepair(){
+  let id = document.getElementById('vehicle-id').value;
+  if(id) document.getElementById('tracking-result').innerText = "รถหมายเลข " + id + " อยู่ในขั้นตอน: กำลังซ่อม";
+  else document.getElementById('tracking-result').innerText = "กรุณากรอกเลขทะเบียนรถ";
+}
+
+// ====== Chat ======
+function sendMessage(){
+  let input = document.getElementById('chat-input');
+  let msg = input.value;
+  if(msg){
+    let box = document.getElementById('chat-box');
+    let userMsg = document.createElement('div'); userMsg.className='chat-message user'; userMsg.innerText='คุณ: '+msg;
+    let mechanicMsg = document.createElement('div'); mechanicMsg.className='chat-message mechanic'; mechanicMsg.innerText='ช่าง: ขอบคุณสำหรับข้อมูล เราจะตรวจสอบให้';
+    box.appendChild(userMsg);
+    box.appendChild(mechanicMsg);
+    input.value='';
+    box.scrollTop = box.scrollHeight;
+  }
+}
+</script>
+
+</body>
+</html>
